@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keen Claim LLC - Revenue Cycle Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0d9488; /* Teal */
+            --primary-dark: #0f766e;
+            --secondary: #1e293b; /* Slate Dark */
+            --accent: #f59e0b; /* Amber */
+            --light-bg: #f8fafc;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--light-bg);
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .cta-button {
+            background-color: var(--primary);
+            color: var(--white) !important;
+            padding: 0.5rem 1.25rem;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Hero Section */
+        header.hero {
+            margin-top: 70px;
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 8rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        /* General Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.25rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title div {
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary);
+            margin: 0 auto;
+        }
+
+        /* About & Why Choose Us */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+        }
+
+        @media(min-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr 1fr;
+                align-items: center;
+            }
+        }
+
+        .text-block p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .highlight {
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .image-block img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Services Grid */
+        .services-bg {
+            background-color: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .service-img {
+            height: 200px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-content {
+            padding: 1.5rem;
+        }
+
+        .service-content h3 {
+            color: var(--secondary);
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .service-content p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .read-more {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--secondary);
+            color: var(--white);
+            border-radius: 20px;
+            margin: 5rem auto;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            color: var(--white);
+            margin-bottom: 3rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-item h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .contact-item p, .contact-item a {
+            color: var(--white);
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid #1e293b;
+        }
+
+        /* Responsive Mobile Nav */
+        @media(max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                Keen Claim LLC
+            </a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#why-us">Why Us</a>
+                <a href="#contact" class="cta-button">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Excellence in Revenue Cycle Management</h1>
+        <p>Serving Individual Healthcare Practices, Large Multi-site Healthcare Groups, Urgent Care, Free-standing Emergency Rooms, and Ambulatory Surgical Centers.</p>
+        <a href="#contact" style="display:inline-block; background:var(--accent); color:white; padding:1rem 2rem; text-decoration:none; border-radius:8px; font-weight:bold;">Get Started</a>
+    </header>
+
+    <section id="about">
+        <div class="section-title">
+            <h2>About Us</h2>
+            <div></div>
+        </div>
+        <div class="content-grid">
+            <div class="text-block">
+                <p><strong>Keen Claim LLC</strong> is a well-founded and robust Revenue Cycle Management firm. We strongly believe that healthcare entities should be reimbursed fairly for the services that they deliver to the community.</p>
+                <p>Our <strong>MISSION</strong> is to empower and enable them to succeed operationally and financially with a <strong>VISION</strong> to improve the health of every community we serve.</p>
+                <p>With years of experience in meticulously handling <span class="highlight">multi-million dollar</span> accounts for our valued clients and with a <span class="highlight">300%</span> annual growth in our client portfolio, we have successfully managed to excel and prove that we are amongst the best in the business.</p>
+            </div>
+            <div class="image-block">
+                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80" alt="Modern Medical Office">
+            </div>
+        </div>
+    </section>
+
+    <section id="why-us" style="background-color: var(--white);">
+        <div class="section-title">
+            <h2>Why Keen Claim LLC?</h2>
+            <div></div>
+        </div>
+        <div class="content-grid">
+            <div class="image-block" style="order: 2;">
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80" alt="Team Meeting">
+            </div>
+            <div class="text-block" style="order: 1;">
+                <p>With our unique hybrid operations structure, we provide <strong>24 hours’ operational support.</strong> Our system allows for a workflow that ensures every claim receives adequate reimbursement and reporting while providing matchless patient services.</p>
+                <p><strong>Keen Claim LLC</strong> is committed to protecting and securing critical healthcare data in compliance with <strong>HIPAA Standards.</strong> Our IT infrastructure comprises encrypted IPSEC VPN connections and advanced FIREWALL implementation.</p>
+                <p>We are far from any other revenue cycle management and medical billing company. With roots deep into the healthcare industry, we integrate the best possible framework to ensure matchless collections and hassle-free operations for our valued clients.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="services-bg">
+        <section id="services">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <div></div>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="service-content">
+                        <h3>Credentialing</h3>
+                        <p>A complex and delicate process handled by our experienced specialists to ensure seamless workflow prerequisites are met timely.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="service-content">
+                        <h3>Coding</h3>
+                        <p>Our Certified Professional Coders (CPC) ensure accurate and compliant coding practices by setting Industry Benchmark Standards.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1555421689-491a97ff2040?auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="service-content">
+                        <h3>Charge Entry</h3>
+                        <p>An essential part of the billing process. We ensure demographics and procedure codes are meticulously entered and verified.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="service-content">
+                        <h3>Claims Scrubbing</h3>
+                        <p>We examine each claim for demographic, coding, and submission errors prior to submission, ensuring clean claim ratios.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="service-content">
+                        <h3>AR Follow Up</h3>
+                        <p>Proactively chasing and tracking all claims submitted to Payors to ensure seamless cash inflow and resolution.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="service-content">
+                        <h3>Denials & Appeals</h3>
+                        <p>A systematic approach for underpaid or denied claims, utilizing robust relationships with Payors to secure reimbursements.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1554224155-98406852d043?auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="service-content">
+                        <h3>Payment Posting</h3>
+                        <p>We ensure all paper checks, ERAs, and EFTs are reviewed daily and posted timely for real-time cash inflow status.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="service-content">
+                        <h3>Patient Services</h3>
+                        <p>Designated patient advocates and customer service representatives remain in contact with patients to ensure a smooth billing experience.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="service-content">
+                        <h3>Reporting & Analytics</h3>
+                        <p>Our analytics team ensures the implementation of a transparency matrix depicting the real-time status of your practice.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="contact">
+        <div class="contact-section">
+            <div class="section-title">
+                <h2 style="color: white; border-color: white;">Contact Us</h2>
+                <div style="background-color: var(--accent);"></div>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h4>Email Us</h4>
+                    <p><a href="mailto:info@keenclaim.com">info@keenclaim.com</a></p>
+                </div>
+                <div class="contact-item">
+                    <h4>Call Us</h4>
+                    <p><a href="tel:4433330041">443-333-0041</a></p>
+                </div>
+                <div class="contact-item">
+                    <h4>Location</h4>
+                    <p>United States</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Keen Claim LLC. All Rights Reserved.</p>
+        <p style="font-size: 0.8rem; margin-top: 1rem; opacity: 0.6;">Serving those serving the community.</p>
+    </footer>
+
+</body>
+</html>
